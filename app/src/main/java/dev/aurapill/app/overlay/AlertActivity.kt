@@ -7,6 +7,7 @@ import android.graphics.Color
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.os.PowerManager
 import android.view.Gravity
 import android.view.WindowInsets
 import android.view.WindowManager
@@ -17,13 +18,21 @@ import dev.aurapill.app.core.DisplayGeometry
 class AlertActivity : Activity() {
 
     private val handler = Handler(Looper.getMainLooper())
-    private val close = Runnable { finish() }
+    // Stay pure black until the system timeout puts the phone to sleep,
+    // so the lock screen never lights up after the popup.
+    private val goDark = Runnable {
+        window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        window.attributes = window.attributes.apply { screenBrightness = 0f }
+        setContentView(FrameLayout(this).apply {
+            setBackgroundColor(Color.BLACK)
+            setOnClickListener { finish() }
+        })
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setShowWhenLocked(true)
         setTurnScreenOn(true)
-        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         window.attributes = window.attributes.apply {
             layoutInDisplayCutoutMode =
                 WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
@@ -42,6 +51,11 @@ class AlertActivity : Activity() {
         val label = intent.getStringExtra(EXTRA_LABEL).orEmpty()
         val color = intent.getIntExtra(EXTRA_COLOR, Color.WHITE)
         val durationMs = intent.getLongExtra(EXTRA_DURATION, 4000L)
+
+        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        window.attributes = window.attributes.apply {
+            screenBrightness = WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
+        }
 
         val root = FrameLayout(this).apply {
             setBackgroundColor(Color.BLACK)
@@ -81,12 +95,12 @@ class AlertActivity : Activity() {
         setContentView(root)
         window.insetsController?.hide(WindowInsets.Type.systemBars())
 
-        handler.removeCallbacks(close)
-        handler.postDelayed(close, durationMs)
+        handler.removeCallbacks(goDark)
+        handler.postDelayed(goDark, durationMs)
     }
 
     private fun unlockAndOpen(pkg: String) {
-        handler.removeCallbacks(close)
+        handler.removeCallbacks(goDark)
         val keyguard = getSystemService(KeyguardManager::class.java)
         keyguard.requestDismissKeyguard(this, object : KeyguardManager.KeyguardDismissCallback() {
             override fun onDismissSucceeded() {
@@ -100,8 +114,14 @@ class AlertActivity : Activity() {
         })
     }
 
+    override fun onStop() {
+        super.onStop()
+        // Once asleep, close so the next notification can wake the screen again
+        if (!getSystemService(PowerManager::class.java).isInteractive) finish()
+    }
+
     override fun onDestroy() {
-        handler.removeCallbacks(close)
+        handler.removeCallbacks(goDark)
         super.onDestroy()
     }
 
