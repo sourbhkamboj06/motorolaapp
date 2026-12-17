@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AuraPill</string>
+    <string name="service_label">AuraPill Notification Detector</string>
+
+    <plurals name="pill_new_messages">
+        <item quantity="one">%d new message</item>
+        <item quantity="other">%d new messages</item>
+    </plurals>
+    <string name="pill_grouped_suffix">%1$s · %2$d apps</string>
+
+    <string name="onboarding_title">Private Setup</string>
+    <string name="onboarding_subtitle">AuraPill reads zero notification text and has no internet permission. Grant two Android permissions to get started.</string>
+    <string name="perm_listener_title">Notification Access</string>
+    <string name="perm_listener_desc">Detects which app posted a notification. Only package name and count are kept in memory.</string>
+    <string name="perm_overlay_title">Display Over Other Apps</string>
+    <string name="perm_overlay_desc">Draws the camera pill and touch-passthrough edge glow without AccessibilityService.</string>
+    <string name="perm_granted">Granted</string>
+    <string name="perm_grant_button">Grant</string>
+    <string name="restricted_title">Android 15 Sideloaded APK? (Restricted Setting)</string>
+    <string name="restricted_steps">If Notification Access is greyed out:\n1. Tap "Open App Info" below.\n2. Tap the three-dot menu (⋮) in the top right.\n3. Tap "Allow restricted settings" and confirm.\n4. Return here and grant Notification Access.</string>
+    <string name="open_app_info">Open App Info</string>
+    <string name="continue_to_app">Continue</string>
+
+    <string name="status_active">Service active</string>
+    <string name="status_inactive">Permissions required</string>
+    <string name="master_enable">Enable AuraPill</string>
+    <string name="test_notification">Test notification</string>
+    <string name="test_notification_channel">Test Alerts</string>
+    <string name="test_notification_sent">Test in 5 sec: lock your screen now</string>
+    <string name="test_notification_need_listener">Grant Notification Access and Overlay permission first</string>
+    <string name="test_notification_title">AuraPill</string>
+    <string name="test_notification_body">Pipeline verification</string>
+
+    <string name="section_pill">Notification Pill</string>
+    <string name="pill_duration_label">Auto-hide after: %d sec</string>
+
+    <string name="section_edge">Edge Lighting</string>
+    <string name="edge_enable">Enable edge glow</string>
+    <string name="edge_auto_color">Auto color from app icon</string>
+    <string name="edge_custom_color">Custom glow color</string>
+    <string name="edge_speed_label">Animation speed: %.1fx</string>
+    <string name="edge_thickness_label">Glow thickness: %d dp</string>
+    <string name="edge_duration_label">Glow duration: %d sec</string>
+
+    <string name="section_rules">Smart Suppression &amp; Apps</string>
+    <string name="per_app_filter">Per-app settings</string>
+    <string name="per_app_filter_sub">%d apps muted</string>
+    <string name="respect_dnd">Respect Do Not Disturb</string>
+    <string name="hide_fullscreen">Hide in fullscreen &amp; games</string>
+    <string name="pause_battery_saver">Pause in Battery Saver mode</string>
+    <string name="quiet_hours">Quiet hours</string>
+    <string name="quiet_start">Start: %s</string>
+    <string name="quiet_end">End: %s</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+
+    <string name="section_appearance">Appearance &amp; Language</string>
+    <string name="language_label">Language</string>
+    <string name="lang_english">English</string>
+    <string name="lang_hindi">हिन्दी</string>
+    <string name="theme_label">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+
+    <string name="section_system">Device &amp; Privacy</string>
+    <string name="oem_battery_title">Prevent Background Killing (%s)</string>
+    <string name="oem_open_settings">Open Battery Settings</string>
+    <string name="setup_permissions_btn">Permissions &amp; Setup Guide</string>
+    <string name="privacy_badge">Strict Privacy: No INTERNET permission · Zero text read · In-memory counts only</string>
+    <string name="lockscreen_note">Android 15 Limit: Overlays cannot render when the screen is off (AOD) or over a secure lock screen.</string>
+
+    <string name="app_filter_title">Per-App Filter</string>
+    <string name="search_apps">Search apps</string>
+    <string name="enable_all">Enable all</string>
+    <string name="disable_all">Disable all</string>
+    <string name="back">Back</string>
+    <string name="only_screen_off">Show only when screen is off or locked</string>
+    <string name="pocket_mode">Pocket mode (no wake when covered)</string>
+</resources>

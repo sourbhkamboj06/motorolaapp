@@ -1,0 +1,2 @@
+-keep class dev.aurapill.app.service.AuraNotificationListenerService { *; }
+-dontwarn kotlin.annotations.**

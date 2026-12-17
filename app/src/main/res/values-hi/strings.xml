@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AuraPill</string>
+    <string name="service_label">AuraPill नोटिफिकेशन डिटेक्टर</string>
+
+    <plurals name="pill_new_messages">
+        <item quantity="one">%d नया संदेश</item>
+        <item quantity="other">%d नए संदेश</item>
+    </plurals>
+    <string name="pill_grouped_suffix">%1$s · %2$d ऐप्स</string>
+
+    <string name="onboarding_title">प्राइवेट सेटअप</string>
+    <string name="onboarding_subtitle">AuraPill कोई भी नोटिफिकेशन टेक्स्ट नहीं पढ़ता और इसमें इंटरनेट अनुमति नहीं है। शुरू करने के लिए दो अनुमतियाँ दें।</string>
+    <string name="perm_listener_title">नोटिफिकेशन एक्सेस</string>
+    <string name="perm_listener_desc">केवल यह पहचानता है कि किस ऐप से नोटिफिकेशन आया। सिर्फ पैकेज नाम और गिनती मेमोरी में रहती है।</string>
+    <string name="perm_overlay_title">अन्य ऐप्स के ऊपर दिखाएँ</string>
+    <string name="perm_overlay_desc">AccessibilityService के बिना कैमरा पिल और एज लाइटिंग दिखाता है।</string>
+    <string name="perm_granted">अनुमति प्राप्त</string>
+    <string name="perm_grant_button">अनुमति दें</string>
+    <string name="restricted_title">Android 15 साइडलोड APK? (प्रतिबंधित सेटिंग)</string>
+    <string name="restricted_steps">यदि नोटिफिकेशन एक्सेस बंद (ग्रे) दिख रहा है:\n1. नीचे "ऐप जानकारी खोलें" पर टैप करें।\n2. ऊपर दाएँ तीन डॉट (⋮) मेनू पर टैप करें।\n3. "Allow restricted settings" चुनें और पुष्टि करें।\n4. वापस आकर नोटिफिकेशन एक्सेस चालू करें।</string>
+    <string name="open_app_info">ऐप जानकारी खोलें</string>
+    <string name="continue_to_app">आगे बढ़ें</string>
+
+    <string name="status_active">सेवा सक्रिय है</string>
+    <string name="status_inactive">अनुमतियाँ आवश्यक हैं</string>
+    <string name="master_enable">AuraPill चालू करें</string>
+    <string name="test_notification">टेस्ट नोटिफिकेशन</string>
+    <string name="test_notification_channel">टेस्ट अलर्ट</string>
+    <string name="test_notification_sent">5 सेकंड में टेस्ट: अभी स्क्रीन लॉक करें</string>
+    <string name="test_notification_need_listener">पहले नोटिफिकेशन एक्सेस और ओवरले अनुमति दें</string>
+    <string name="test_notification_title">AuraPill</string>
+    <string name="test_notification_body">पाइपलाइन जांच</string>
+
+    <string name="section_pill">नोटिफिकेशन पिल</string>
+    <string name="pill_duration_label">ऑटो-हाइड समय: %d सेकंड</string>
+
+    <string name="section_edge">एज लाइटिंग</string>
+    <string name="edge_enable">एज ग्लो चालू करें</string>
+    <string name="edge_auto_color">ऐप आइकन से स्वतः रंग चुनें</string>
+    <string name="edge_custom_color">कस्टम ग्लो रंग</string>
+    <string name="edge_speed_label">एनिमेशन गति: %.1fx</string>
+    <string name="edge_thickness_label">ग्लो की मोटाई: %d dp</string>
+    <string name="edge_duration_label">ग्लो अवधि: %d सेकंड</string>
+
+    <string name="section_rules">स्मार्ट नियम और ऐप्स</string>
+    <string name="per_app_filter">ऐप के अनुसार नियंत्रण</string>
+    <string name="per_app_filter_sub">%d ऐप्स म्यूट हैं</string>
+    <string name="respect_dnd">Do Not Disturb का पालन करें</string>
+    <string name="hide_fullscreen">फुलस्क्रीन और गेम में छुपाएँ</string>
+    <string name="pause_battery_saver">बैटरी सेवर मोड में रोकें</string>
+    <string name="quiet_hours">शांत समय (Quiet Hours)</string>
+    <string name="quiet_start">शुरू: %s</string>
+    <string name="quiet_end">समाप्त: %s</string>
+    <string name="ok">ठीक है</string>
+    <string name="cancel">रद्द करें</string>
+
+    <string name="section_appearance">थीम और भाषा</string>
+    <string name="language_label">भाषा</string>
+    <string name="lang_english">English</string>
+    <string name="lang_hindi">हिन्दी</string>
+    <string name="theme_label">थीम</string>
+    <string name="theme_system">सिस्टम</string>
+    <string name="theme_light">लाइट</string>
+    <string name="theme_dark">डार्क</string>
+
+    <string name="section_system">डिवाइस और गोपनीयता</string>
+    <string name="oem_battery_title">बैकग्राउंड बंद होने से बचाएँ (%s)</string>
+    <string name="oem_open_settings">बैटरी सेटिंग्स खोलें</string>
+    <string name="setup_permissions_btn">अनुमतियाँ और सेटअप गाइड</string>
+    <string name="privacy_badge">कठोर गोपनीयता: कोई INTERNET अनुमति नहीं · टेक्स्ट कभी नहीं पढ़ा जाता · केवल मेमोरी में गिनती</string>
+    <string name="lockscreen_note">Android 15 सीमा: स्क्रीन बंद (AOD) होने या सुरक्षित लॉक स्क्रीन के ऊपर ओवरले नहीं चल सकते।</string>
+
+    <string name="app_filter_title">ऐप फ़िल्टर</string>
+    <string name="search_apps">ऐप खोजें</string>
+    <string name="enable_all">सभी चालू करें</string>
+    <string name="disable_all">सभी बंद करें</string>
+    <string name="back">वापस</string>
+    <string name="only_screen_off">सिर्फ स्क्रीन बंद या लॉक होने पर</string>
+    <string name="pocket_mode">पॉकेट मोड (ढका हो तो स्क्रीन न जगाएँ)</string>
+</resources>
